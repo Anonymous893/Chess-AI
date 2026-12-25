@@ -1,130 +1,67 @@
-<!-- PROJECT LOGO -->
-<br />
-<div align="center">
-  <a href="https://github.com/Anonymous893/ChessAI">
-    <img src="images/logo.png" alt="Logo" width="80" height="80">
-  </a>
+# Chess AI
 
-<h3 align="center">ChessAI</h3>
+A browser-based chess app powered by a custom TypeScript engine and upgraded from a slower first Search runs inside a Web Worker with no backend server, keeping the interface responsive while the engine evaluates positions and displays live depth, speed, and principal variation data.
 
-  <p align="center">
-    A simple Chess AI
-    <br />
-    <a href="https://github.com/Anonymous893/ChessAI"><strong>Explore the docs »</strong></a>
-    <br />
-    <br />
-    <a href="https://github.com/Anonymous893/ChessAI">View Demo</a>
-    ·
-    <a href="https://github.com/Anonymous893/ChessAI/issues/new?labels=bug&template=bug-report---.md">Report Bug</a>
-    ·
-    <a href="https://github.com/Anonymous893/ChessAI/issues/new?labels=enhancement&template=feature-request---.md">Request Feature</a>
-  </p>
-</div>
+![A game in progress](docs/screenshot.png)
 
-<!-- TABLE OF CONTENTS -->
-<details>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About The Project</a>
-      <ul>
-        <li><a href="#built-with">Built With</a></li>
-      </ul>
-    </li>
-    <li>
-      <a href="#getting-started">Getting Started</a>
-      <ul>
-        <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#installation">Installation</a></li>
-      </ul>
-    </li>
-    <li><a href="#usage">Usage</a></li>
-    <li><a href="#roadmap">Roadmap</a></li>
-    <li><a href="#acknowledgments">Acknowledgments</a></li>
-  </ol>
-</details>
+## Run it
 
+Needs Node 22 or newer.
 
+```bash
+npm install
+npm start          # opens the game with live reload
+npm test           # engine tests
+npm run build      # static site in dist/, ready for any static host
+```
 
-<!-- ABOUT THE PROJECT -->
-## About The Project
+## Features
 
-[![Product Name Screen Shot][product-screenshot]
+- Five levels, from one that slips up to one that thinks for three seconds a move
+- Play as White or Black, by dragging, clicking or keyboard
+- Hints, take back, choice of promotion piece, move history you can step through, PGN copy
+- Evaluation bar and a live view of the engine's depth, speed and expected line
+- The game is saved in the browser and can be continued later
 
-This project is a simple Chess AI where the player competes against the computer. The AI uses the minimax algorithm with alpha-beta pruning to efficiently calculate its next moves. Players follow the standard rules of chess as they challenge the AI's strategic gameplay.
+## Technologies Used
+- TypeScript, React, Vite
+- Vitest, Node 22+
+- Web Worker
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+## How the engine works
 
-### Built With
+| File | What it does |
+| --- | --- |
+| `src/engine/position.ts` | 0x88 board, move generation, make/undo with Zobrist hashing |
+| `src/engine/evaluate.ts` | Tapered evaluation: material, piece-square tables, pawn structure, rooks, bishop pair |
+| `src/engine/search.ts` | Iterative deepening, principal variation search with alpha-beta, transposition table, quiescence search, null-move pruning, late move reductions, killer and history move ordering |
+| `src/engine/book.ts` | Small opening book for variety |
+| `src/engine/worker.ts` | Runs the search off the main thread |
 
-* [![JS][JavaScript]][JS-url]
-* [![HTML][HTML5]][HTML-url]
-* [![CSS][CSS3]][CSS-url]
+The interface is React. It uses chess.js for the rules of the game on screen, and the tests check the engine's own move generator against it and against published perft counts.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+## Compared with the first version
 
+`bench/legacy` holds the original search, so these can be repeated. Numbers are from one cloud machine and will differ on yours.
 
+| Position | Original, depth 4 | Now, depth 4 | Depth now reached in 1 s |
+| --- | --- | --- | --- |
+| Opening | 9,239 ms | 36 ms | 11 |
+| Middlegame | 12,544 ms | 9 ms | 10 |
+| Endgame | 1,874 ms | 10 ms | 13 |
 
-<!-- GETTING STARTED -->
-## Getting Started
+The new search skips moves that cannot matter, so equal depth does not mean equal work.
 
-### Prerequisites
+| Match | Won | Drawn | Lost |
+| --- | --- | --- | --- |
+| 50 ms a move against the original at depth 2 | 20 | 0 | 0 |
+| 100 ms a move against the original at depth 3 | 9 | 1 | 0 |
 
-To get things running locally. follow these simple steps.
+```bash
+npm run bench
+npm run match -- 3 100 5   # original's depth, new engine's ms per move, openings (two games each)
+```
 
-### Installation
+## Credits
 
-1. Clone the repo
-   ```sh
-   git clone https://github.com/Anonymous893/ChessAI.git
-   ```
-2. Install NPM packages
-   ```sh
-   npm install
-   ```
-3. Install dependencies inside the repo
-   ```js
-   npm init
-   ```
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-
-<!-- USAGE EXAMPLES -->
-## Usage
-
-Click on the "Start Game" button to begin.
-
-![Alt text](https://github.com/Anonymous893/ChessAI/blob/master/images/chessIntro.gif)
-
-Then, play the game with the AI based on the rules of standard chess. A short demo
-is shown below.
-
-![Alt text](https://github.com/Anonymous893/ChessAI/blob/master/images/chessPlay.gif)
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-
-<!-- ACKNOWLEDGMENTS -->
-## Acknowledgments
-
-* [Chess.js Library](https://github.com/jhlywa/chess.js/blob/master/README.md)
-* [Chessboard.js Library](https://chessboardjs.com/)
-* [Project Inspiration](https://github.com/lhartikk/simple-chess-ai)
-* [Chess Programming Wiki](https://www.chessprogramming.org/Main_Page)
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-
-<!-- MARKDOWN LINKS & IMAGES -->
-[product-screenshot]: images/screenshot.png
-
-[JavaScript]: https://img.shields.io/badge/JavaScript-FFD1DC?style=for-the-badge&logo=javascript&logoColor=black
-[JS-url]: https://www.javascript.com/
-[HTML5]: https://img.shields.io/badge/HTML-957DAD?style=for-the-badge&logo=html5&logoColor=white
-[HTML-url]: https://html.com/
-[CSS3]: https://img.shields.io/badge/CSS-A2BFFE?&style=for-the-badge&logo=css3&logoColor=white
-[CSS-url]: https://developer.mozilla.org/en-US/docs/Web/CSS
+Chess pieces by Colin M.L. Burnett (cburnett), used under the BSD license. Piece-square tables are PeSTO's, from the Chess Programming Wiki.

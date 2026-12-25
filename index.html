@@ -1,25 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Welcome</title>
-        <link rel="stylesheet" href="homeStyle.css">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-        <link rel="icon" type="image/png" href="images/logo.png">
-    </head>
-    <body>
-        <div class="overlay"></div>
-        <div class="welcome-container">
-            <h1 class="libre-baskerville-regular">Welcome to CHESS AI</h1>
-            <button id="start-button">Start Game</button>
-        </div>
-        <script>
-            document.getElementById('start-button').addEventListener('click', function() {
-                window.location.href = 'game.html'; // Redirect to game page
-            });
-        </script>
-    </body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chess AI</title>
+    <meta name="claude:search" content="A chess game played against a computer opponent that runs in the browser. Pick a side and one of five levels, then drag or click pieces. It has hints, take back, move history and a live view of what the engine is thinking. Dark walnut and candlelit look with a wooden board." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#23160e" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
