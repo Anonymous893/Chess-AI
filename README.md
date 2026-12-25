@@ -1,6 +1,6 @@
 # Chess AI
 
-A browser-based chess app powered by a custom TypeScript engine and upgraded from a slower first Search runs inside a Web Worker with no backend server, keeping the interface responsive while the engine evaluates positions and displays live depth, speed, and principal variation data.
+A browser-based chess app powered by a custom TypeScript engine and upgraded from a slower first version. Search runs inside a Web Worker with no backend server, keeping the interface responsive while the engine evaluates positions and displays live depth, speed, and principal variation data.
 
 ![A game in progress](docs/screenshot.png)
 
